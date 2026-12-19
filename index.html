@@ -328,6 +328,20 @@ details.more[open] summary h3::after{content:"−"}details.more[open] summary{ma
 .tlist{border:0;border-radius:16px;box-shadow:var(--sh)}.ti{transition:transform .2s,background .2s}.ti:hover{transform:translateX(4px)}
 .empty{border-radius:16px}
 .note{border-top:0;background:var(--panel);border-radius:18px;box-shadow:var(--sh);padding:4px 18px}
+/* 印なしの注目 */
+.hid{background:linear-gradient(135deg,var(--panel) 60%,color-mix(in srgb,var(--yellow) 14%,var(--panel)))}
+.hid h3::before{background:var(--yellow)}
+.hds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:2px 0 8px}
+.hd{display:grid;grid-template-columns:auto 1fr;gap:2px 9px;align-items:center;background:var(--chip);border-radius:12px;padding:8px 10px;
+transition:transform .2s}.hd:hover{transform:translateY(-2px)}
+.hd .hn{min-width:0}.hd .hn b{font-size:14px;margin-right:6px}
+.hc{display:inline-flex;flex-wrap:wrap;gap:3px}.hc i{font-style:normal;font-size:11px;font-weight:700;padding:0 7px;border-radius:999px;
+color:#5a4300;background:color-mix(in srgb,var(--yellow) 55%,transparent)}
+:root[data-theme="dark"] .hc i{color:#ffe08a;background:color-mix(in srgb,var(--yellow) 22%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hc i{color:#ffe08a;background:color-mix(in srgb,var(--yellow) 22%,transparent)}}
+.hd .ho{grid-column:2;font-size:11.5px;color:var(--muted)}.hd .ho:empty{display:none}
+.hidb{font-size:10.5px;font-weight:700;padding:0 7px;border-radius:999px;background:var(--yellow);color:#3d2e00;line-height:1.6}
+.race.on .hid{animation:rise .55s .38s cubic-bezier(.2,.8,.2,1) both}
 /* 動き: レースを開いた時に上から順にふわっと出す（動きを減らす設定の人には出さない） */
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes popin{0%{opacity:0;transform:scale(.5) rotate(-30deg)}70%{opacity:1;transform:scale(1.1) rotate(-4deg)}100%{transform:rotate(-8deg)}}
