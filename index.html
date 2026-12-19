@@ -168,6 +168,26 @@ cursor:pointer;list-style:none}.horse summary::-webkit-details-marker{display:no
 .bar{display:block;height:4px;background:var(--bar);border-radius:2px;margin:4px 0 3px}.bar i{display:block;height:100%;background:var(--ink);border-radius:2px}
 .marked .bar i{background:var(--red)}
 .name small.sire{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* PC だけ: 出走馬の行に要点（良い・気になる札、近5走、指数など）を出し、幅を広げる。スマホは今のまま */
+.glance{display:none}
+@media (min-width:1100px){
+.mast .in,.navs,main{max-width:1320px}
+.horse summary{grid-template-columns:30px 34px minmax(200px,270px) 1fr auto;gap:14px}
+.glance{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px}
+.gchips{display:flex;flex-wrap:wrap;gap:3px 4px}
+.gchips i{font-style:normal;font-size:11.5px;line-height:1.5;padding:0 6px;border-radius:3px;white-space:nowrap;border:1px solid}
+.gchips .cg{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent);background:color-mix(in srgb,var(--good) 8%,transparent)}
+.gchips .cb{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent);background:color-mix(in srgb,var(--bad) 6%,transparent)}
+.gchips .cn{color:var(--ink2);border-color:var(--line2)}
+.gpast{display:flex;align-items:center;gap:3px;color:var(--muted)}.gpast em{font-style:normal;font-size:10px;margin-right:3px}
+.pf{font-style:normal;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:30px;height:30px;
+border:1px solid var(--line2);border-radius:4px;background:var(--panel);line-height:1}
+.pf b{font-family:var(--num);font-size:15px;font-weight:600;color:var(--ink2)}.pf small{font-size:9px;color:var(--muted);margin-top:1px}
+.pf.c1{background:var(--red);border-color:var(--red)}.pf.c1 b,.pf.c1 small{color:#fff}
+.pf.c2{background:var(--navy);border-color:var(--navy)}.pf.c2 b,.pf.c2 small{color:#fff}
+.pf.c3{border-color:var(--ink2)}.pf.c3 b{color:var(--ink)}
+.gkv{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
 @media (max-width:480px){.horse summary{grid-template-columns:24px 26px 1fr auto;gap:6px;padding:10px 8px}.nm b{font-size:15px}
 .rates{grid-template-columns:auto repeat(3,26px);gap:0 2px}.rates b{font-size:14px}.rno{font-size:44px}.rh h2{font-size:19px}.stamp{width:54px;height:54px}.stamp b{font-size:26px}
 .tx{grid-template-columns:52px 1fr auto;gap:8px}.tb .bet{font-size:15px}.tv b{font-size:19px}}
@@ -214,7 +234,7 @@ radial-gradient(120% 140% at 100% 0%,#5a0d1d 0%,transparent 55%),linear-gradient
 .hero p{margin:14px 0 0;font-size:14px;color:#d9d3c7;max-width:34em;line-height:1.8}
 .hero .kp{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}.hero .kp div{border-left:3px solid var(--red);padding-left:9px}
 .hero .kp b{display:block;font-family:var(--num);font-style:italic;font-size:26px;line-height:1}
-.hero .kp small{font-size:11px;color:#bdb6a8}
+.hero .kp small{font-size:11px;color:#bdb6a8}.hero p.rec{font-size:12px;color:#bdb6a8;margin:16px 0 0}.hero p.rec+.kp{margin-top:8px}
 .sec{font-family:var(--disp);font-weight:400;font-size:18px;margin:22px 0 10px}.mh{font-size:14px;color:var(--muted);margin:18px 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .dc{position:relative;display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px;
@@ -232,12 +252,12 @@ padding:8px 18px;transform:skewX(-10deg);box-shadow:3px 3px 0 rgba(0,0,0,.35)}</
 <body><header class="hero"><div class="in"><a class="logo" href="index.html" aria-label="トップページへ"><span class="hh">ハラハラ</span><em><span>競馬</span></em><small>AI KEIBA</small></a>
 <p>オッズを出発点に、市場が見落としているズレを AI で探す競馬サイト。能力の印と、オッズに対して得な「狙い」を、
 レースの日は発走60分前から5分ごとに更新します。</p>
-<div class="kp"><div><b>116%</b><small>勝負レース（複勝）</small></div><div><b>112%</b><small>的中重視（複勝）</small></div>
-<div><b>142%</b><small>穴・回収率重視（単勝）</small></div></div>
-<p style="font-size:11px;color:#9b9488;margin-top:8px">回収率は 2023〜2026年に発走5分前のオッズで買った場合の検証値。将来の成績を約束するものではありません。</p>
+<p class='rec'>実際の記録（10/31〜12/13・14日、当日にサイトで出した狙いを1点100円で精算）</p><div class='kp'><div><b>167%</b><small>全部まとめて・43点・+2,900円</small></div><div><b>120%</b><small>的中＋勝負（複勝）・7点・+140円</small></div><div><b>52%</b><small>穴（単勝）・18点・-870円</small></div><div><b>177%</b><small>穴（単勝＋ワイド）・36点・+2,760円</small></div></div>
+<p style="font-size:11px;color:#9b9488;margin-top:8px">長期の検証値（2023〜2026年・発走5分前のオッズ）: 勝負 116%・的中 112%・穴（単勝）142%。
+将来の成績を約束するものではありません。</p>
 <a class="btn" href="results.html">成績を見る ›</a>
 </div></header>
-<main><h2 class="sec" id="uph">これからの開催</h2><div class="ups"><a class='dc big' data-d='20261219' href='20261219.html'><i>次の開催</i><b>12.19<small>土</small></b><span>中山・中京・阪神</span><em>›</em></a><a class='dc big' data-d='20261220' href='20261220.html'><i>次の開催</i><b>12.20<small>日</small></b><span>中山・中京・阪神</span><em>›</em></a></div>
+<main><h2 class="sec" id="uph">これからの開催</h2><div class="ups"><a class='dc big' data-d='20261219' href='20261219.html'><i class='live'>開催中</i><b>12.19<small>土</small></b><span>中山・中京・阪神</span><em>›</em></a><a class='dc big' data-d='20261220' href='20261220.html'><i>次の開催</i><b>12.20<small>日</small></b><span>中山・中京・阪神</span><em>›</em></a></div>
 <h2 class="sec" id="pasth">過去の開催</h2><h3 class='mh'>2026年12月</h3><div class='grid' data-m='202612'><a class='dc' data-d='20261213' href='20261213.html'><i class='past'>振り返り</i><b>12.13<small>日</small></b><span>中山・中京・阪神</span><em>›</em></a><a class='dc' data-d='20261212' href='20261212.html'><i class='past'>振り返り</i><b>12.12<small>土</small></b><span>中山・中京・阪神</span><em>›</em></a><a class='dc' data-d='20261206' href='20261206.html'><i class='past'>振り返り</i><b>12.06<small>日</small></b><span>中山・中京・阪神</span><em>›</em></a><a class='dc' data-d='20261205' href='20261205.html'><i class='past'>振り返り</i><b>12.05<small>土</small></b><span>中山・中京・阪神</span><em>›</em></a></div><h3 class='mh'>2026年11月</h3><div class='grid' data-m='202611'><a class='dc' data-d='20261130' href='20261130.html'><i class='past'>振り返り</i><b>11.30<small>月</small></b><span>東京</span><em>›</em></a><a class='dc' data-d='20261129' href='20261129.html'><i class='past'>振り返り</i><b>11.29<small>日</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261128' href='20261128.html'><i class='past'>振り返り</i><b>11.28<small>土</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261123' href='20261123.html'><i class='past'>振り返り</i><b>11.23<small>月</small></b><span>福島・東京</span><em>›</em></a><a class='dc' data-d='20261122' href='20261122.html'><i class='past'>振り返り</i><b>11.22<small>日</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261121' href='20261121.html'><i class='past'>振り返り</i><b>11.21<small>土</small></b><span>福島・京都</span><em>›</em></a><a class='dc' data-d='20261115' href='20261115.html'><i class='past'>振り返り</i><b>11.15<small>日</small></b><span>福島・東京・京都</span><em>›</em></a><a class='dc' data-d='20261114' href='20261114.html'><i class='past'>振り返り</i><b>11.14<small>土</small></b><span>福島・東京・京都</span><em>›</em></a><a class='dc' data-d='20261108' href='20261108.html'><i class='past'>振り返り</i><b>11.08<small>日</small></b><span>福島・東京・京都</span><em>›</em></a><a class='dc' data-d='20261107' href='20261107.html'><i class='past'>振り返り</i><b>11.07<small>土</small></b><span>福島・東京・京都</span><em>›</em></a><a class='dc' data-d='20261101' href='20261101.html'><i class='past'>振り返り</i><b>11.01<small>日</small></b><span>東京・京都</span><em>›</em></a></div><h3 class='mh'>2026年10月</h3><div class='grid' data-m='202610'><a class='dc' data-d='20261031' href='20261031.html'><i class='past'>振り返り</i><b>10.31<small>土</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261025' href='20261025.html'><i class='past'>振り返り</i><b>10.25<small>日</small></b><span>新潟・東京・京都</span><em>›</em></a><a class='dc' data-d='20261024' href='20261024.html'><i class='past'>振り返り</i><b>10.24<small>土</small></b><span>新潟・東京・京都</span><em>›</em></a><a class='dc' data-d='20261018' href='20261018.html'><i class='past'>振り返り</i><b>10.18<small>日</small></b><span>新潟・東京・京都</span><em>›</em></a><a class='dc' data-d='20261017' href='20261017.html'><i class='past'>振り返り</i><b>10.17<small>土</small></b><span>新潟・東京・京都</span><em>›</em></a><a class='dc' data-d='20261012' href='20261012.html'><i class='past'>振り返り</i><b>10.12<small>月</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261011' href='20261011.html'><i class='past'>振り返り</i><b>10.11<small>日</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261010' href='20261010.html'><i class='past'>振り返り</i><b>10.10<small>土</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261004' href='20261004.html'><i class='past'>振り返り</i><b>10.04<small>日</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261003' href='20261003.html'><i class='past'>振り返り</i><b>10.03<small>土</small></b><span>東京・京都</span><em>›</em></a></div></main>
 <script>
 const t=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'})
