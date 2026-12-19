@@ -1,16 +1,18 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport"
-content="width=device-width,initial-scale=1"><title>ハラハラ競馬</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet"><meta name="theme-color" content="#0c0b0a"><style>
-:root{--paper:#f4f1e9;--panel:#fffdf8;--ink:#161513;--ink2:#45413b;--muted:#7a746b;--line:#e3ded2;--line2:#d3cdbf;
---red:#d4002c;--navy:#1c4db3;--amber:#c76a00;--good:#0b8048;--bad:#c23b16;--chip:#eeeadf;--bar:#e6e1d5;
---redbg:#fbe9ec;--navybg:#e8eefb;--amberbg:#fbf0e1;--mast:#161513;--mastink:#fffdf8;
+content="width=device-width,initial-scale=1"><title>ハラハラ競馬</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet"><meta name="theme-color" content="#0a1630"><style>
+:root{--paper:#eef4fb;--panel:#fff;--ink:#0d1b33;--ink2:#36455e;--muted:#67768f;--line:#dbe4f0;--line2:#c4d2e4;
+--red:#e5173f;--navy:#2152d9;--amber:#d97400;--wide:#00936f;--good:#0a8150;--bad:#cf3b22;--chip:#e7eff9;--bar:#dbe5f2;
+--redbg:#ffe7ec;--navybg:#e5edff;--amberbg:#fff0dc;--widebg:#dcf6ee;--mast:#0b1830;--mastink:#fff;--cyan:#13b0e6;--yellow:#ffcf2e;
 --num:"Barlow Condensed","Oswald","Bahnschrift","DIN Condensed","Arial Narrow",sans-serif;--on:#fff;
---disp:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;--gold:#c9a24a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#11100e;--panel:#1a1916;--ink:#f1ede4;--ink2:#cdc7bb;
---muted:#9b9488;--line:#2c2a25;--line2:#3a3731;--red:#ff4a6a;--navy:#80a6ff;--amber:#ffad42;--good:#4fd18b;--bad:#ff7d5c;
---chip:#25231f;--bar:#2e2c27;--redbg:#3a151d;--navybg:#17213a;--amberbg:#352514;--mast:#000;--mastink:#f1ede4;--on:#11100e}}
-:root[data-theme="dark"]{--paper:#11100e;--panel:#1a1916;--ink:#f1ede4;--ink2:#cdc7bb;--muted:#9b9488;--line:#2c2a25;
---line2:#3a3731;--red:#ff4a6a;--navy:#80a6ff;--amber:#ffad42;--good:#4fd18b;--bad:#ff7d5c;--chip:#25231f;--bar:#2e2c27;
---redbg:#3a151d;--navybg:#17213a;--amberbg:#352514;--mast:#000;--mastink:#f1ede4;--on:#11100e}
+--disp:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;--disp2:"Outfit","Dela Gothic One",sans-serif;--gold:#ffcf2e;
+--sh:0 10px 28px -16px rgba(13,40,90,.45),0 2px 6px -3px rgba(13,40,90,.12);--sh2:0 18px 38px -16px rgba(13,40,90,.55),0 3px 8px -3px rgba(13,40,90,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#07101f;--panel:#0f1c31;--ink:#eaf2ff;--ink2:#b8c6dc;
+--muted:#8193b1;--line:#1c2c47;--line2:#2a3d5e;--red:#ff4d6d;--navy:#7aa2ff;--amber:#ffab3d;--wide:#2fd3a3;--good:#45d394;--bad:#ff7a5e;
+--chip:#15253e;--bar:#1b2b46;--redbg:#3a1422;--navybg:#14244a;--amberbg:#3a2812;--widebg:#0f3a30;--mast:#050c18;--on:#07101f;--cyan:#3cc8f5;
+--sh:0 10px 28px -14px rgba(0,0,0,.8);--sh2:0 18px 40px -14px rgba(0,0,0,.9)}}
+:root[data-theme="dark"]{--paper:#07101f;--panel:#0f1c31;--ink:#eaf2ff;--ink2:#b8c6dc;--muted:#8193b1;--line:#1c2c47;
+--line2:#2a3d5e;--red:#ff4d6d;--navy:#7aa2ff;--amber:#ffab3d;--wide:#2fd3a3;--good:#45d394;--bad:#ff7a5e;--chip:#15253e;--bar:#1b2b46;
+--redbg:#3a1422;--navybg:#14244a;--amberbg:#3a2812;--widebg:#0f3a30;--mast:#050c18;--on:#07101f;--cyan:#3cc8f5}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New","Noto Sans JP",-apple-system,
 BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:14px;line-height:1.65;font-feature-settings:"palt";
@@ -232,39 +234,172 @@ border-top:1px solid var(--line)}.ti:first-child{border-top:0}.ti:hover{backgrou
 /* ===== 説明 ===== */
 .note{margin-top:30px;border-top:2px solid var(--ink);padding-top:4px}.note summary{font-weight:700;font-size:15px;cursor:pointer;padding:8px 0}
 .note p{color:var(--ink2);font-size:12px;margin:8px 0;line-height:1.75}
+/* ===== 2026-12-20 作り直し: 明るいポップな配色・幾何学の見出し・動き（ワイドを主役に） ===== */
+body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='84'%3E%3Cpath d='M48 14 L80 70 L16 70Z' fill='none' stroke='%2313b0e6' stroke-opacity='.07' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") var(--paper)}
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;width:340px;height:300px;opacity:.13;
+clip-path:polygon(50% 0,100% 100%,0 100%);animation:drift 26s ease-in-out infinite alternate}
+body::before{right:-90px;top:140px;background:linear-gradient(160deg,var(--cyan),var(--navy))}
+body::after{left:-120px;bottom:-40px;width:260px;height:230px;background:linear-gradient(160deg,var(--yellow),var(--red));animation-duration:32s;animation-direction:alternate-reverse}
+@keyframes drift{0%{transform:translate(0,0) rotate(-8deg)}100%{transform:translate(-40px,60px) rotate(22deg)}}
+/* マストヘッド: 濃紺→空色のグラデーションに、流れる斜線と虹色の下線 */
+.top{background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.mast{position:relative;overflow:hidden;border-bottom:0;background:linear-gradient(110deg,#0a1630 0%,#11306a 55%,#1690dc 100%)}
+.mast::before{content:"";position:absolute;top:0;bottom:0;left:-60px;right:-60px;pointer-events:none;
+background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 22px);animation:stripe 3.2s linear infinite}
+@keyframes stripe{to{transform:translateX(24.27px)}}
+.mast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+background:linear-gradient(90deg,var(--red),var(--amber),var(--yellow),var(--wide),var(--cyan),var(--navy),var(--red));background-size:200% 100%;animation:flowbar 8s linear infinite}
+@keyframes flowbar{to{background-position:-200% 0}}
+.mast .in{position:relative;z-index:1;padding-bottom:13px}
+.logo .hh{text-shadow:2px 2px 0 rgba(19,176,230,.55)}
+.logo em{background:linear-gradient(135deg,#ff3d6a,#e5173f 60%,#ff8a00);border-radius:4px;box-shadow:3px 3px 0 rgba(0,0,0,.3)}
+.logo small{font-family:var(--disp2);font-style:normal;font-weight:800;color:var(--yellow);letter-spacing:.22em}
+.date .d small{color:var(--yellow)}
+/* タブ・レース番号: 丸い札。押すと少し沈む、選ぶと色が流れる */
+.navs{background:transparent;border-bottom:1px solid var(--line)}
+.tabs{gap:6px;padding:9px 0 2px}
+.tabs button{border:0;border-radius:999px;padding:6px 15px;background:var(--panel);box-shadow:var(--sh);color:var(--ink2);transition:transform .15s,background .2s,color .2s}
+.tabs button:hover{transform:translateY(-2px)}.tabs button:active{transform:translateY(1px)}
+.tabs button.on{background:var(--ink);color:var(--panel);border:0}.tabs button.pick{color:var(--red)}
+.tabs button.pick.on{background:linear-gradient(120deg,#ff3d6a,var(--red));color:#fff}
+.nos{gap:8px;padding:10px 2px 12px}
+.nos button{border:0;border-radius:12px;box-shadow:var(--sh);transition:transform .15s,box-shadow .2s}
+.nos button:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.nos button.on{background:linear-gradient(140deg,var(--cyan),var(--navy));color:#fff}.nos button.on small{color:#fff}
+.d-wide{background:var(--wide)}
+/* 大きい英字の見出し（PICKS・ANALYSIS・HORSES・TODAY） */
+.bigsub{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:26px 0 12px;padding:4px 0 4px 24px;position:relative;
+border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 16%,transparent),transparent 65%)}
+.bigsub::before{content:"";position:absolute;left:6px;top:50%;width:12px;height:14px;background:var(--cyan);
+clip-path:polygon(0 0,100% 50%,0 100%);transform:translateY(-50%)}
+.bigsub span{font-family:var(--disp2);font-weight:900;font-size:32px;line-height:1;letter-spacing:.05em;
+background:linear-gradient(95deg,var(--ink) 30%,var(--navy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bigsub small{font-size:12px;font-weight:700;color:var(--ink2);padding-bottom:4px}
+.subnote{font-size:11.5px;color:var(--muted);margin:-6px 0 8px 4px}
+@media (max-width:480px){.bigsub span{font-size:25px}}
+/* レースの見出し */
+.rh::after{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--amber) 22%,var(--cyan) 60%,var(--navy))}
+.rno{background:linear-gradient(165deg,var(--cyan) 10%,var(--navy) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:4px}
+.rno small{-webkit-text-fill-color:var(--ink)}
+.stamp{background:var(--panel);box-shadow:var(--sh)}
+/* レースの形の帯 */
+.shapebar:empty{display:none}
+.shapebar{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:999px;padding:6px 18px 6px 6px;margin:0 0 4px;box-shadow:var(--sh)}
+.shp{flex:0 0 auto;font-family:var(--disp);font-size:18px;color:#fff;padding:7px 18px;border-radius:999px;letter-spacing:.06em;
+background:linear-gradient(135deg,var(--cyan),var(--navy))}
+.shp.s2強{background:linear-gradient(135deg,#ff4d6d,#ff8a00)}.shp.s1強{background:linear-gradient(135deg,#7a5cff,var(--navy))}
+.shp.s混戦{background:linear-gradient(135deg,#8a97ad,#56657e)}
+.shp-t{font-size:13px;line-height:1.4;min-width:0}.shp-t b{margin-right:8px}.shp-t small{display:block;color:var(--muted);font-size:11.5px}
+/* 買いの狙い */
+.board{border:0;border-radius:18px;box-shadow:var(--sh);position:relative;overflow:hidden;padding:16px 16px 12px}
+.board::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--wide),var(--cyan),var(--navy),var(--red),var(--amber))}
+.tx{border-radius:12px;padding:10px 8px;border-top:1px dashed var(--line2);transition:background .2s,transform .2s}
+.tx:hover{background:color-mix(in srgb,var(--chip) 60%,transparent);transform:translateX(3px)}
+.tg{border-radius:6px}.tg.wide{background:var(--wide)}.tx.ichi{opacity:.9}
+.chipt.wide{background:var(--wide)}.ti.wide .sw{background:var(--wide)}.legend .wide::before{background:var(--wide)}
+.tv b{font-size:24px}
+.rs.hitr{animation:hitpop .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes hitpop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.wcand{font-size:12px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line2);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.wcand>b{color:var(--ink2)}.wc{display:inline-flex;align-items:center;gap:3px;background:var(--chip);border-radius:999px;padding:2px 10px 2px 3px}
+.wc small{margin-left:4px;font-size:11.5px}.wc small b{color:var(--wide)}
+/* カード */
+.cards{gap:14px}
+.card{border:0;border-radius:18px;box-shadow:var(--sh);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.card h3::before{width:10px;height:12px;border-radius:0;background:var(--cyan);clip-path:polygon(0 0,100% 50%,0 100%)}
+details.more summary{list-style:none;cursor:pointer}details.more summary::-webkit-details-marker{display:none}
+details.more summary h3{margin-bottom:2px}details.more summary h3::after{content:"＋";margin-left:auto;color:var(--muted);font-weight:700}
+details.more[open] summary h3::after{content:"−"}details.more[open] summary{margin-bottom:8px}
+.pill{border:0;background:var(--chip);color:var(--ink2)}
+.mi{border:0;background:var(--chip)}
+.u{transition:transform .15s,background .15s}
+/* 出走馬 */
+.sortbar button{border:0;box-shadow:var(--sh)}
+.sortbar button.on{background:linear-gradient(120deg,var(--cyan),var(--navy));color:#fff}
+.horses{border:0;border-radius:18px;box-shadow:var(--sh)}
+.horse summary{transition:background .2s}
+.horse.marked summary{box-shadow:inset 4px 0 0 var(--red)}
+.horse[open]{background:color-mix(in srgb,var(--chip) 55%,var(--panel))}
+.pb i{background:linear-gradient(90deg,var(--cyan),var(--navy));transform-origin:left;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.horse[open] .body{animation:rise .35s ease-out both}
+/* 今日の狙い */
+.tlist{border:0;border-radius:16px;box-shadow:var(--sh)}.ti{transition:transform .2s,background .2s}.ti:hover{transform:translateX(4px)}
+.empty{border-radius:16px}
+.note{border-top:0;background:var(--panel);border-radius:18px;box-shadow:var(--sh);padding:4px 18px}
+/* 動き: レースを開いた時に上から順にふわっと出す（動きを減らす設定の人には出さない） */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes popin{0%{opacity:0;transform:scale(.5) rotate(-30deg)}70%{opacity:1;transform:scale(1.1) rotate(-4deg)}100%{transform:rotate(-8deg)}}
+@keyframes slidein{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.race.on .rh{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.race.on .rno{animation:slidein .55s cubic-bezier(.2,.8,.2,1) both}
+.race.on .stamp{animation:popin .7s .15s cubic-bezier(.2,.8,.2,1) both}
+.race.on .shapebar{animation:rise .5s .08s cubic-bezier(.2,.8,.2,1) both}
+.race.on .bigsub{animation:slidein .5s .1s cubic-bezier(.2,.8,.2,1) both}
+.race.on .board{animation:rise .55s .14s cubic-bezier(.2,.8,.2,1) both}
+.race.on .card{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.race.on .card:nth-child(1){animation-delay:.2s}.race.on .card:nth-child(2){animation-delay:.26s}.race.on .card:nth-child(3){animation-delay:.32s}
+.race.on .horse{animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.3s + var(--i,0) * 35ms)}
+.today.on .bigsub,.today.on .tsec{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.today.on .tsec:nth-of-type(2){animation-delay:.08s}.today.on .tsec:nth-of-type(3){animation-delay:.16s}.today.on .tsec:nth-of-type(4){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.hero{color:#fff;padding:26px 16px 30px;border-bottom:3px solid var(--red);
-background:repeating-linear-gradient(-62deg,rgba(255,255,255,.035) 0 1px,transparent 1px 7px),
-radial-gradient(120% 140% at 100% 0%,#5a0d1d 0%,transparent 55%),linear-gradient(100deg,#0c0b0a,#1d1a16)}
-.hero .in{max-width:960px;margin:0 auto}.hero .logo{font-size:40px}.hero .logo small{display:inline}
-.hero p{margin:14px 0 0;font-size:14px;color:#d9d3c7;max-width:34em;line-height:1.8}
-.hero .kp{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}.hero .kp div{border-left:3px solid var(--red);padding-left:9px}
-.hero .kp b{display:block;font-family:var(--num);font-style:italic;font-size:26px;line-height:1}
-.hero .kp small{font-size:11px;color:#bdb6a8}.hero p.rec{font-size:12px;color:#bdb6a8;margin:16px 0 0}.hero p.rec+.kp{margin-top:8px}
-.sec{font-family:var(--disp);font-weight:400;font-size:18px;margin:22px 0 10px}.mh{font-size:14px;color:var(--muted);margin:18px 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.dc{position:relative;display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px;
-color:var(--ink);text-decoration:none;overflow:hidden}.dc:hover{border-color:var(--ink)}
-.dc i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--red)}.dc i.past{color:var(--muted)}
-.dc i.live{color:#fff;background:var(--red);padding:1px 6px}
-.dc b{display:block;font-family:var(--num);font-style:italic;font-weight:700;font-size:34px;line-height:1;margin:4px 0 4px}
-.dc b small{font-family:var(--disp);font-style:normal;font-weight:400;font-size:13px;margin-left:6px;color:var(--muted)}
-.dc span{font-size:12px;color:var(--ink2)}.dc em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;
-font-size:24px;color:var(--line2)}
-.dc.big{border:0;border-left:6px solid var(--red);background:var(--panel);padding:16px 18px}.dc.big b{font-size:48px}
-.ups{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.btn{display:inline-block;margin-top:16px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:14px;
-padding:8px 18px;transform:skewX(-10deg);box-shadow:3px 3px 0 rgba(0,0,0,.35)}</style></head>
-<body><header class="hero"><div class="in"><a class="logo" href="index.html" aria-label="トップページへ"><span class="hh">ハラハラ</span><em><span>競馬</span></em><small>AI KEIBA</small></a>
-<p>オッズを出発点に、市場が見落としているズレを AI で探す競馬サイト。能力の印と、オッズに対して得な「狙い」を、
+.hero{position:relative;overflow:hidden;color:#fff;padding:30px 16px 38px;
+background:radial-gradient(90% 120% at 100% 0%,rgba(255,77,109,.35) 0%,transparent 55%),linear-gradient(115deg,#0a1630 0%,#11306a 55%,#1690dc 100%)}
+.hero::before{content:"";position:absolute;top:0;bottom:0;left:-60px;right:-60px;pointer-events:none;
+background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 22px);animation:stripe 3.2s linear infinite}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;
+background:linear-gradient(90deg,var(--red),var(--amber),var(--yellow),var(--wide),var(--cyan),var(--navy),var(--red));background-size:200% 100%;animation:flowbar 8s linear infinite}
+.hero .tri{position:absolute;pointer-events:none;clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.5;animation:drift 14s ease-in-out infinite alternate}
+.hero .t1{right:6%;top:18px;width:120px;height:104px;background:linear-gradient(160deg,var(--yellow),#ff8a00)}
+.hero .t2{right:18%;bottom:-20px;width:70px;height:62px;background:linear-gradient(160deg,var(--cyan),#fff);animation-duration:10s}
+.hero .t3{right:-30px;bottom:30px;width:160px;height:140px;background:linear-gradient(160deg,#ff4d6d,#7a5cff);opacity:.35;animation-duration:18s}
+.hero .in{position:relative;z-index:1;max-width:960px;margin:0 auto;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.hero .logo{font-size:42px}.hero .logo small{display:inline}
+.hero .big{font-family:var(--disp2);font-weight:900;font-size:clamp(34px,7vw,64px);line-height:.95;letter-spacing:.04em;margin:18px 0 0;
+background:linear-gradient(95deg,#fff 40%,#9fe3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dc{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}.grid .dc:nth-child(2){animation-delay:.05s}.grid .dc:nth-child(3){animation-delay:.1s}
+.grid .dc:nth-child(4){animation-delay:.15s}.grid .dc:nth-child(n+5){animation-delay:.2s}
+.hero p{margin:14px 0 0;font-size:14px;color:#dbe7f7;max-width:34em;line-height:1.8}
+.hero .kp{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.hero .kp div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:8px 14px;
+backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.hero .kp div:nth-child(2){animation-delay:.08s}.hero .kp div:nth-child(3){animation-delay:.16s}.hero .kp div:nth-child(4){animation-delay:.24s}
+.hero .kp b{display:block;font-family:var(--disp2);font-weight:900;font-size:28px;line-height:1.05;color:var(--yellow)}
+.hero .kp small{font-size:11px;color:#c9d8ee}.hero p.rec{font-size:12px;color:#c9d8ee;margin:16px 0 0}.hero p.rec+.kp{margin-top:8px}
+.sec{margin-top:30px}.mh{font-family:var(--disp2);font-weight:800;font-size:16px;color:var(--ink2);margin:20px 0 10px;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.dc{position:relative;display:block;background:var(--panel);border:0;border-radius:16px;padding:13px 15px;box-shadow:var(--sh);
+color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.dc:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.dc::after{content:"";position:absolute;right:-18px;bottom:-18px;width:56px;height:50px;clip-path:polygon(50% 0,100% 100%,0 100%);
+background:linear-gradient(160deg,var(--cyan),var(--navy));opacity:.12;transition:transform .3s}.dc:hover::after{transform:rotate(25deg) scale(1.2)}
+.dc i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--navy)}.dc i.past{color:var(--muted)}
+.dc i.live{color:#fff;background:linear-gradient(120deg,#ff3d6a,var(--red));padding:2px 8px;border-radius:999px;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.55}}
+.dc b{display:block;font-family:var(--disp2);font-weight:900;font-size:32px;line-height:1;margin:6px 0 4px;letter-spacing:.02em}
+.dc b small{font-family:var(--disp);font-weight:400;font-size:13px;margin-left:6px;color:var(--muted)}
+.dc span{font-size:12px;color:var(--ink2)}.dc em{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;
+font-size:24px;color:var(--cyan);transition:transform .2s}.dc:hover em{transform:translate(4px,-50%)}
+.dc.big{padding:18px 20px;background:linear-gradient(135deg,var(--panel) 55%,color-mix(in srgb,var(--cyan) 14%,var(--panel)))}.dc.big b{font-size:50px}
+.ups{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:#fff;color:#0a1630;text-decoration:none;font-family:var(--disp2);
+font-weight:800;font-size:15px;letter-spacing:.06em;padding:9px 12px 9px 22px;border-radius:999px;box-shadow:0 8px 22px -8px rgba(0,0,0,.5);transition:transform .2s}
+.btn::after{content:"";width:0;height:0;border-left:9px solid var(--red);border-top:6px solid transparent;border-bottom:6px solid transparent;
+background:none;padding:0 0 0 0}.btn span{background:#0a1630;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px}
+.btn:hover{transform:translateY(-2px) scale(1.03)}</style></head>
+<body><header class="hero"><i class="tri t1"></i><i class="tri t2"></i><i class="tri t3"></i><div class="in"><a class="logo" href="index.html" aria-label="トップページへ"><span class="hh">ハラハラ</span><em><span>競馬</span></em><small>AI KEIBA</small></a>
+<p class="big">AI × ODDS<br>KEIBA</p>
+<p>オッズを出発点に、市場が見落としているズレを AI で探す競馬サイト。能力の印と、オッズに対して得な「狙い」（ワイド・複勝・穴の単勝）を、
 レースの日は発走60分前から5分ごとに更新します。</p>
 <p class='rec'>実際の記録（10/31〜12/19・15日、当日にサイトで出した狙いを1点100円で精算）</p><div class='kp'><div><b>153%</b><small>全部まとめて・47点・+2,500円</small></div><div><b>120%</b><small>的中＋勝負（複勝）・7点・+140円</small></div><div><b>46%</b><small>穴（単勝）・20点・-1,070円</small></div><div><b>159%</b><small>穴（単勝＋ワイド）・40点・+2,360円</small></div></div>
-<p style="font-size:11px;color:#9b9488;margin-top:8px">長期の検証値（2023〜2026年・発走5分前のオッズ）: 勝負 116%・的中 112%・穴（単勝）142%。
+<p style="font-size:11px;color:#a9bbd6;margin-top:10px">長期の検証値（2023〜2026年・発走5分前のオッズ）: ワイド（レースの形）112%・勝負 116%・的中 112%・穴（単勝）142%。
 将来の成績を約束するものではありません。</p>
-<a class="btn" href="results.html">成績を見る ›</a>
+<a class="btn" href="results.html">RESULTS <span>成績を見る</span></a>
 </div></header>
-<main><h2 class="sec" id="uph">これからの開催</h2><div class="ups"><a class='dc big' data-d='20261220' href='20261220.html'><i class='live'>開催中</i><b>12.20<small>日</small></b><span>中山・中京・阪神</span><em>›</em></a></div>
-<h2 class="sec" id="pasth">過去の開催</h2><h3 class='mh'>2026年12月</h3><div class='grid' data-m='202612'><a class='dc' data-d='20261219' href='20261219.html'><i class='past'>振り返り</i><b>12.19<small>土</small></b><span>中山・中京・阪神</span><em>›</em></a><a class='dc' data-d='20261213' href='20261213.html'><i class='past'>振り返り</i><b>12.13<small>日</small></b><span>中山・中京・阪神</span><em>›</em></a><a class='dc' data-d='20261212' href='20261212.html'><i class='past'>振り返り</i><b>12.12<small>土</small></b><span>中山・中京・阪神</span><em>›</em></a><a class='dc' data-d='20261206' href='20261206.html'><i class='past'>振り返り</i><b>12.06<small>日</small></b><span>中山・中京・阪神</span><em>›</em></a><a class='dc' data-d='20261205' href='20261205.html'><i class='past'>振り返り</i><b>12.05<small>土</small></b><span>中山・中京・阪神</span><em>›</em></a></div><h3 class='mh'>2026年11月</h3><div class='grid' data-m='202611'><a class='dc' data-d='20261130' href='20261130.html'><i class='past'>振り返り</i><b>11.30<small>月</small></b><span>東京</span><em>›</em></a><a class='dc' data-d='20261129' href='20261129.html'><i class='past'>振り返り</i><b>11.29<small>日</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261128' href='20261128.html'><i class='past'>振り返り</i><b>11.28<small>土</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261123' href='20261123.html'><i class='past'>振り返り</i><b>11.23<small>月</small></b><span>福島・東京</span><em>›</em></a><a class='dc' data-d='20261122' href='20261122.html'><i class='past'>振り返り</i><b>11.22<small>日</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261121' href='20261121.html'><i class='past'>振り返り</i><b>11.21<small>土</small></b><span>福島・京都</span><em>›</em></a><a class='dc' data-d='20261115' href='20261115.html'><i class='past'>振り返り</i><b>11.15<small>日</small></b><span>福島・東京・京都</span><em>›</em></a><a class='dc' data-d='20261114' href='20261114.html'><i class='past'>振り返り</i><b>11.14<small>土</small></b><span>福島・東京・京都</span><em>›</em></a><a class='dc' data-d='20261108' href='20261108.html'><i class='past'>振り返り</i><b>11.08<small>日</small></b><span>福島・東京・京都</span><em>›</em></a><a class='dc' data-d='20261107' href='20261107.html'><i class='past'>振り返り</i><b>11.07<small>土</small></b><span>福島・東京・京都</span><em>›</em></a><a class='dc' data-d='20261101' href='20261101.html'><i class='past'>振り返り</i><b>11.01<small>日</small></b><span>東京・京都</span><em>›</em></a></div><h3 class='mh'>2026年10月</h3><div class='grid' data-m='202610'><a class='dc' data-d='20261031' href='20261031.html'><i class='past'>振り返り</i><b>10.31<small>土</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261025' href='20261025.html'><i class='past'>振り返り</i><b>10.25<small>日</small></b><span>新潟・東京・京都</span><em>›</em></a><a class='dc' data-d='20261024' href='20261024.html'><i class='past'>振り返り</i><b>10.24<small>土</small></b><span>新潟・東京・京都</span><em>›</em></a><a class='dc' data-d='20261018' href='20261018.html'><i class='past'>振り返り</i><b>10.18<small>日</small></b><span>新潟・東京・京都</span><em>›</em></a><a class='dc' data-d='20261017' href='20261017.html'><i class='past'>振り返り</i><b>10.17<small>土</small></b><span>新潟・東京・京都</span><em>›</em></a><a class='dc' data-d='20261012' href='20261012.html'><i class='past'>振り返り</i><b>10.12<small>月</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261011' href='20261011.html'><i class='past'>振り返り</i><b>10.11<small>日</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261010' href='20261010.html'><i class='past'>振り返り</i><b>10.10<small>土</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261004' href='20261004.html'><i class='past'>振り返り</i><b>10.04<small>日</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261003' href='20261003.html'><i class='past'>振り返り</i><b>10.03<small>土</small></b><span>東京・京都</span><em>›</em></a></div></main>
+<main><h2 class="bigsub sec" id="uph"><span>NEXT</span><small>これからの開催</small></h2><div class="ups"><a class='dc big' data-d='20261220' href='20261220.html'><i class='live'>開催中</i><b>12.20<small>日</small></b><span>中山・中京・阪神</span><em>›</em></a></div>
+<h2 class="bigsub sec" id="pasth"><span>ARCHIVE</span><small>過去の開催</small></h2><h3 class='mh'>2026年12月</h3><div class='grid' data-m='202612'><a class='dc' data-d='20261219' href='20261219.html'><i class='past'>振り返り</i><b>12.19<small>土</small></b><span>中山・中京・阪神</span><em>›</em></a><a class='dc' data-d='20261213' href='20261213.html'><i class='past'>振り返り</i><b>12.13<small>日</small></b><span>中山・中京・阪神</span><em>›</em></a><a class='dc' data-d='20261212' href='20261212.html'><i class='past'>振り返り</i><b>12.12<small>土</small></b><span>中山・中京・阪神</span><em>›</em></a><a class='dc' data-d='20261206' href='20261206.html'><i class='past'>振り返り</i><b>12.06<small>日</small></b><span>中山・中京・阪神</span><em>›</em></a><a class='dc' data-d='20261205' href='20261205.html'><i class='past'>振り返り</i><b>12.05<small>土</small></b><span>中山・中京・阪神</span><em>›</em></a></div><h3 class='mh'>2026年11月</h3><div class='grid' data-m='202611'><a class='dc' data-d='20261130' href='20261130.html'><i class='past'>振り返り</i><b>11.30<small>月</small></b><span>東京</span><em>›</em></a><a class='dc' data-d='20261129' href='20261129.html'><i class='past'>振り返り</i><b>11.29<small>日</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261128' href='20261128.html'><i class='past'>振り返り</i><b>11.28<small>土</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261123' href='20261123.html'><i class='past'>振り返り</i><b>11.23<small>月</small></b><span>福島・東京</span><em>›</em></a><a class='dc' data-d='20261122' href='20261122.html'><i class='past'>振り返り</i><b>11.22<small>日</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261121' href='20261121.html'><i class='past'>振り返り</i><b>11.21<small>土</small></b><span>福島・京都</span><em>›</em></a><a class='dc' data-d='20261115' href='20261115.html'><i class='past'>振り返り</i><b>11.15<small>日</small></b><span>福島・東京・京都</span><em>›</em></a><a class='dc' data-d='20261114' href='20261114.html'><i class='past'>振り返り</i><b>11.14<small>土</small></b><span>福島・東京・京都</span><em>›</em></a><a class='dc' data-d='20261108' href='20261108.html'><i class='past'>振り返り</i><b>11.08<small>日</small></b><span>福島・東京・京都</span><em>›</em></a><a class='dc' data-d='20261107' href='20261107.html'><i class='past'>振り返り</i><b>11.07<small>土</small></b><span>福島・東京・京都</span><em>›</em></a><a class='dc' data-d='20261101' href='20261101.html'><i class='past'>振り返り</i><b>11.01<small>日</small></b><span>東京・京都</span><em>›</em></a></div><h3 class='mh'>2026年10月</h3><div class='grid' data-m='202610'><a class='dc' data-d='20261031' href='20261031.html'><i class='past'>振り返り</i><b>10.31<small>土</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261025' href='20261025.html'><i class='past'>振り返り</i><b>10.25<small>日</small></b><span>新潟・東京・京都</span><em>›</em></a><a class='dc' data-d='20261024' href='20261024.html'><i class='past'>振り返り</i><b>10.24<small>土</small></b><span>新潟・東京・京都</span><em>›</em></a><a class='dc' data-d='20261018' href='20261018.html'><i class='past'>振り返り</i><b>10.18<small>日</small></b><span>新潟・東京・京都</span><em>›</em></a><a class='dc' data-d='20261017' href='20261017.html'><i class='past'>振り返り</i><b>10.17<small>土</small></b><span>新潟・東京・京都</span><em>›</em></a><a class='dc' data-d='20261012' href='20261012.html'><i class='past'>振り返り</i><b>10.12<small>月</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261011' href='20261011.html'><i class='past'>振り返り</i><b>10.11<small>日</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261010' href='20261010.html'><i class='past'>振り返り</i><b>10.10<small>土</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261004' href='20261004.html'><i class='past'>振り返り</i><b>10.04<small>日</small></b><span>東京・京都</span><em>›</em></a><a class='dc' data-d='20261003' href='20261003.html'><i class='past'>振り返り</i><b>10.03<small>土</small></b><span>東京・京都</span><em>›</em></a></div></main>
 <script>
 const t=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'})
 .format(new Date()).replace(/-/g,'');
