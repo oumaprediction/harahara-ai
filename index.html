@@ -389,6 +389,22 @@ color:#5a4300;background:color-mix(in srgb,var(--yellow) 55%,transparent)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hc i.ix{color:#fff;background:#3d63d6}}
 .hstar{font-size:11px;font-weight:800;color:var(--navy);margin-right:6px;letter-spacing:.02em}
 .hidb.ix{background:#2152d9;color:#fff}
+/* AIの評価: 能力の印のカード（印なしの注目と同じ形） */
+.hds.mks{margin:4px 0 10px}
+.hd.mkc{background:var(--panel);border:1px solid var(--line);box-shadow:none}
+.mkb{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.mkb>b{font-size:15px;line-height:1}
+.mkc.k0 .mkb>b{color:var(--red)}.mkc.k1 .mkb>b{color:var(--navy)}.mkc .mkb>b{color:var(--ink2)}.mkc.k0 .mkb>b,.mkc.k1 .mkb>b{font-weight:900}
+.hd .uma{width:26px;height:26px;font-size:13px}
+.hd.hix{background:var(--panel);border:1px solid var(--line);box-shadow:none}.hd{background:var(--panel);border:1px solid var(--line)}
+.mkp{font-size:11.5px;font-weight:700;color:var(--ink2);margin-right:6px;font-family:var(--num)}
+.hc i.bd{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.hc i.ix{color:var(--navy)!important;background:color-mix(in srgb,var(--navy) 11%,transparent)!important}
+.hc i{color:var(--ink2);background:var(--chip)}
+/* 説明文は「説明」ボタンを押した時だけ */
+html:not(.show-ex) .ex{display:none!important}
+.exbtn{margin-left:10px;align-self:center;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;
+padding:3px 11px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+html.show-ex .exbtn{background:#fff;color:#0f3a85}
 .race.on .hid{animation:rise .55s .38s cubic-bezier(.2,.8,.2,1) both}
 /* 動き: レースを開いた時に上から順にふわっと出す（動きを減らす設定の人には出さない） */
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
