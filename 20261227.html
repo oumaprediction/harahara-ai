@@ -98,6 +98,10 @@ transform:skewX(-10deg)}
 .rs.hitr{background:var(--good);color:var(--on)}.rs.miss{background:var(--chip);color:var(--muted)}
 .score{font-size:12px;font-weight:700;color:var(--ink2);margin-left:auto}
 .tri{color:var(--amber);font-weight:700}
+.yume{margin-top:12px;border:1.5px dashed var(--navy);border-radius:14px;padding:10px 14px;font-size:13px}
+.yume .yh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.yume .yh b{font-size:15px}
+.yume .yh small,.yume .yn{font-size:12px;color:var(--muted)}.yume .yr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:6px 0}
+.yume .yr i{font-style:normal;font-size:12px;color:var(--ink2);min-width:3.6em}.yume .yn{margin:4px 0 0}
 .idle{font-size:12px;color:var(--muted);padding:6px 0 2px;border-top:1px dashed var(--line2)}
 .legend{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
 .legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
@@ -985,6 +989,10 @@ box-shadow:var(--sh),inset 0 1px 0 color-mix(in srgb,var(--sky) 45%,transparent)
 3着に AI の2〜6番手を置く12点。2018〜2022年 184%・2023〜2026年 177% ですが、数回の大当たりに大きく頼っていて、
 それぞれの期間で一番大きい当たり5回を除くと 103%・81% です。的中率は約3%（当たりの中央値は約5万円）で、
 7割の月がマイナスになる、まさに一撃型です。安定して増やしたいなら、穴は単勝（大当たり5回を除いても 123〜125%）の方が確かです。</p>
+<p><b>夢の3連単</b>: 一発の大きい配当を狙う遊びの枠で、普段の推奨には入れていません。穴の狙いの馬（期待値が一番高い1頭）を1着に固定し、
+2・3着に「AI上位2頭」と「4番人気以下のAI上位5頭」を1頭ずつ置く約20点です。穴がいないレースには出ません。
+2018〜2022年 142%・2023〜2026年 185% ですが、大当たり5回を除くと 100%・88% です。的中率 2.7%、当たりの中央値は約8万円、
+50万円以上は約3,500レースで2回、最長 227レース外れ続けたことがあります。</p>
 <p><b>自信度</b>: ◎（AI 1番手）の3着内率で S/A/B/C。2026年1〜10月の検証（予想 / 実際の◎の3着内率）: S 87% / 85%、A 74% / 74%、B 61% / 62%、C 45% / 42%。
 自信度は当たりやすさで、儲かりやすさではありません（どの自信度でも◎の単勝回収率は 77〜81%）。</p>
 <p><b>印と絞り</b>: オッズを使わない能力モデルの勝率順に、合計が 60% に届くまでの頭数（2〜5頭）だけ印を付けます。
@@ -1111,6 +1119,14 @@ el.innerHTML='<span class="shp s'+P.wshape+'">'+P.wshape+'</span><span class="sh
 function wideCands(rid){const P=picks(rid),c=P.wall.filter(x=>x.kind==='main'&&!x.buy);if(!c.length)return '';
 return '<div class="wcand"><b>あと少しの組</b>（今のオッズでは期待値不足。目安のオッズまで上がれば買い）'+
 c.slice(0,6).map(x=>'<span class="wc">'+uu(x.a,1)+uu(x.b,1)+'<small>'+(x.odds||'—')+'倍 → <b>'+x.line+'倍〜</b></small></span>').join('')+'</div>';}
+// 夢の3連単（live_odds.yume_pick）: 遊びの枠。1着 = 穴、2・3着 = a（AI上位2頭）と b（4番人気以下のAI上位5頭）の組を両方の順で
+function yumeRes(rid,x){const f=u=>fin(rid,u),all=(D.races[rid]||[]).filter(h=>h[5]>0);if(!all.length)return 0;
+const s=all.find(h=>h[5]===2),t=all.find(h=>h[5]===3);if(f(x.u)!==1||!s||!t)return -1;
+const A=x.a,B=x.b,p=s[0],q=t[0];return (A.includes(p)&&B.includes(q))||(B.includes(p)&&A.includes(q))?1:-1;}
+function yumeHtml(rid){const x=(D.yume||{})[rid];if(!x||!x.u)return '';const us=a=>a.map(u=>uu(u,1)).join('');
+return '<div class="yume"><div class="yh"><b>夢の3連単</b><small>遊びの枠・'+x.pts+'点（1点100円で '+(x.pts*100).toLocaleString()+'円）</small>'+resHtml({res:yumeRes(rid,x)})+'</div>'+
+'<div class="yr"><i>1着</i>'+uu(x.u,1)+'</div><div class="yr"><i>2・3着</i>'+us(x.a)+'<span>と</span>'+us(x.b)+'<span>を1頭ずつ（2着と3着は入れ替えも買う）</span></div>'+
+'<p class="yn">当たるのは約37レースに1回、当たりは真ん中で約8万円。最長227レース外れ続けたことがあります。余裕のあるお金だけで</p></div>';}
 function board(rid){const el=document.querySelector('.board[data-r="'+rid+'"]');if(!el)return;shapeBar(rid);
 const legend='<div class="legend ex"><span class="wide">ワイド '+REC.wide+'</span><span class="shobu">勝負 '+REC.shobu+'</span><span class="hit">的中 '+REC.hit+
 '</span><span class="ana">穴 '+REC.ana+'</span><span>（2023〜26・5分前のオッズ）</span></div>';
@@ -1125,13 +1141,19 @@ const rows=L.map(x=>'<div class="tx'+(x.ichigeki?' ichi':'')+'"><span class="tg 
 const miss=['wide','shobu','hit','ana'].filter(k=>!L.some(x=>x.k===k)&&!(k==='hit'&&P.shobu)).map(k=>NAME[k]).join('・');
 el.innerHTML='<div class="bh"><h3>買いの狙い</h3><span class="upd">'+D.label+'</span>'+facts+'</div>'+
 (rows?'<div class="tix">'+rows+'</div>':'<p class="wait">このレースは狙いなし。見送りでOK</p>')+
-(rows&&miss?'<div class="idle">該当なし: '+miss+'</div>':'')+wideCands(rid)+legend;}
+(rows&&miss?'<div class="idle">該当なし: '+miss+'</div>':'')+wideCands(rid)+yumeHtml(rid)+legend;}
 function aimRow(rid){const el=document.querySelector('.aim[data-r="'+rid+'"]');const A=aims(rid);
 document.querySelectorAll('.tag[data-r="'+rid+'"]').forEach(t=>{const k=A[t.dataset.u];t.innerHTML=k?'<span class="chipt '+k+'">'+{shobu:'勝',hit:'的',ana:'穴',wide:'ワ'}[k]+'</span>':'';});
 document.querySelectorAll('.pu .pa[data-r="'+rid+'"]').forEach(t=>{const k=A[t.dataset.u];t.className='pa'+(k?' '+k:'');t.textContent=k?{shobu:'勝',hit:'的',ana:'穴',wide:'ワ'}[k]:'';});
 if(!el)return;if(!hasOdds(rid)){el.innerHTML='<i class="muted">当日のオッズで表示</i>';return;}
 const ks=Object.keys(A);el.innerHTML=ks.length?ks.map(u=>'<span class="mi"><span class="chipt '+A[u]+'">'+NAME[A[u]]+'</span>'+uu(u)+'</span>').join(''):
 '<i class="muted">オッズに対して得な馬はいません</i>';}
+function yumeSec(){const L=[];races.forEach(r=>{const rid=r.id.slice(1),x=(D.yume||{})[rid];if(!x||!x.u||!hasOdds(rid))return;const st=r.dataset.start||'';
+L.push({st,h:'<div class="ti yt" data-p="'+r.dataset.place+'" data-n="'+r.dataset.no+'"><span class="sw"></span><div class="tt"><b>'+r.dataset.place+' '+r.dataset.no+
+'R</b><small>時刻未定</small></div><div class="tb"><div class="bet">'+uu(x.u)+' を1着に固定</div><small>'+x.pts+'点。買い目はレースのページに</small></div><div class="tv">'+
+resHtml({res:yumeRes(rid,x)})+'</div></div>'});});
+return '<div class="tsec"><h3>夢の3連単<span class="cnt" style="background:var(--navy)">'+L.length+'</span></h3><p class="desc">遊びの枠。普段の推奨とは別で、買うなら1日1レースまで。的中率 2.7%・当たりは真ん中で約8万円</p>'+
+(L.length?'<div class="tlist">'+L.sort((a,b)=>a.st.localeCompare(b.st)).map(y=>y.h).join('')+'</div>':'<div class="empty">今のところ該当なし</div>')+'</div>';}
 function today(){const el=document.querySelector('.today');if(!el)return;const L={wide:[],shobu:[],hit:[],ana:[]};
 races.forEach(r=>{const rid=r.id.slice(1);if(!hasOdds(rid))return;const st=r.dataset.start||'';
 items(rid).forEach(x=>L[x.k].push({st,x,html:'<div class="ti '+x.k+'" data-p="'+r.dataset.place+'" data-n="'+r.dataset.no+
@@ -1150,7 +1172,8 @@ el.innerHTML='<h3 class="bigsub"><span>TODAY</span><small>今日の狙い</small
 'オッズはまだ取り込まれていません。当日の朝から更新されます（発走60分前からは5分ごと）。')+'</p>'+
 sec('wide','ワイド（レースの形で）','AIの3着内の並び（2強・1強・ふつう）ごとの組で、期待値が足りる組だけ。1日7レースほど・1レース1〜2点。一撃（穴×穴）も含む')+
 sec('shobu','勝負レース','掛け金を上げてもいいレース（複勝）。3日に1レースほど')+
-sec('hit','的中重視','当てにいく複勝。1日1レースほど')+sec('ana','穴・回収率重視','7〜12番人気の単勝。当たりは平均20倍で、長く外れても続ける前提');
+sec('hit','的中重視','当てにいく複勝。1日1レースほど')+sec('ana','穴・回収率重視','7〜12番人気の単勝。当たりは平均20倍で、長く外れても続ける前提')+yumeSec();
+el.querySelectorAll('.yt').forEach(x=>x.onclick=()=>show(x.dataset.p,x.dataset.n));
 el.querySelectorAll('.ti').forEach(x=>x.onclick=()=>show(x.dataset.p,x.dataset.n));}
 // 出走馬の並べ替え（馬番・AI勝率・能力）。選んだ並びは全レース共通で覚えておく
 let SORT='u';  // 開いた時はいつも枠順（馬番）
@@ -1180,7 +1203,7 @@ document.getElementById('olabel').textContent=D.label;}
 async function refresh(){if(!location.protocol.startsWith('http'))return;try{const r=await fetch('odds_'+D.date+'.json',{cache:'no-store'});
 if(!r.ok)return;const j=await r.json();Object.entries(j.races||{}).forEach(([rid,m])=>{(D.races[rid]||[]).forEach(h=>{const v=m[h[0]];
 if(v){h[3]=v[0];h[4]=v[1];}});});D.live=true;D.label=j.updated==='確定'?'確定オッズで計算（振り返り）':'オッズ '+(j.updated||'')+' 時点';D.tk=j.tickets||{};D.ana=j.ana||{};D.hit=j.hit||{};
-D.main=j.main||{};D.info=j.info||{};D.wide=j.wide||{};evAll();}catch(e){}}
+D.main=j.main||{};D.info=j.info||{};D.wide=j.wide||{};D.yume=j.yume||{};evAll();}catch(e){}}
 function markNav(){nos.querySelectorAll('button').forEach(b=>{const rid=b.dataset.r.slice(1);let d='';
 if(hasOdds(rid)){const P=picks(rid);if(P.wide.length||P.wana.length)d+='<s class="d-wide"></s>';if(P.shobu)d+='<s class="d-shobu"></s>';else if(P.hit.length)d+='<s class="d-hit"></s>';
 if(P.ana.length)d+='<s class="d-ana"></s>';}let el=b.querySelector('.dots');if(!el){el=document.createElement('span');el.className='dots';
