@@ -467,6 +467,9 @@ box-shadow:var(--sh),inset 0 1px 0 color-mix(in srgb,var(--sky) 45%,transparent)
 /* 印なしの注目: 黄色の面をやめ、空色の淡い面に */
 .hid{background:linear-gradient(135deg,var(--panel) 55%,color-mix(in srgb,var(--sky) 16%,var(--panel)))}
 .hid h3::before{background:var(--grad)}
+/* Dela Gothic One は太さが1種類。ブラウザの疑似の太字で文字がつぶれるのを止める */
+:root{font-synthesis-weight:none}
+.logo em span{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;letter-spacing:.04em}
 .hidb.jrb{background:#fff1d6;color:#8a4b00;border:1px solid #f0c27a}
 .hc i.jr,.gchips i.jr{background:#fff1d6;color:#8a4b00;border-color:#f0c27a;font-weight:700}
 
@@ -521,12 +524,13 @@ font-size:24px;color:var(--cyan);transition:transform .2s}.dc:hover em{transform
 .btn{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:#fff;color:#0a1630;text-decoration:none;font-family:var(--disp2);
 font-weight:800;font-size:15px;letter-spacing:.06em;padding:9px 12px 9px 22px;border-radius:999px;box-shadow:0 8px 22px -8px rgba(0,0,0,.5);transition:transform .2s}
 .btn::after{content:"";width:0;height:0;border-left:9px solid var(--red);border-top:6px solid transparent;border-bottom:6px solid transparent;
-background:none;padding:0 0 0 0}.btn span{background:#0a1630;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px}
+background:none;padding:0 0 0 0}.btn span{background:#0a1630;color:#fff;border-radius:999px;padding:3px 12px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em}
+.hero .kp small.sn{display:block;color:#ffe08a}
 .btn:hover{transform:translateY(-2px) scale(1.03)}</style></head>
 <body><header class="hero"><i class="tri t1"></i><i class="tri t2"></i><i class="tri t3"></i><div class="in hgrid"><div class="hl"><a class="logo" href="index.html" aria-label="トップページへ"><span class="hh">ハラハラ</span><em><span>競馬</span></em><small>AI KEIBA</small></a>
 <p class="tag"><b>AI × ODDS KEIBA</b>オッズを出発点に、市場が見落としているズレを AI で探す。レースの日は5分ごとに更新</p>
 <a class="btn" href="results.html">RESULTS <span>成績を見る</span></a></div>
-<div class="hr"><p class='rec'>実際の記録（10/31〜12/20・16日、当日にサイトで出した狙いを1点100円で精算）</p><div class='kp'><div><b>159%</b><small>全部まとめて・68点・+3,980円</small></div><div><b>131%</b><small>ワイド（レースの形）・14点・+440円</small></div><div><b>134%</b><small>的中＋勝負（複勝）・8点・+270円</small></div><div><b>111%</b><small>穴（単勝）・22点・+240円</small></div><div><b>179%</b><small>穴（単勝＋ワイド）・44点・+3,470円</small></div></div>
+<div class="hr"><p class='rec'>実際の記録（10/31〜12/20・16日、当日にサイトで出した狙いを1点100円で精算）</p><div class='kp'><div><b>159%</b><small>全部まとめて・68点・+3,980円</small></div><div><b>131%</b><small>ワイド（レースの形）・14点・+440円</small><small class='sn'>12/20の1日分だけ</small></div><div><b>134%</b><small>的中＋勝負（複勝）・8点・+270円</small></div><div><b>111%</b><small>穴（単勝）・22点・+240円</small></div><div><b>179%</b><small>穴（単勝＋ワイド）・44点・+3,470円</small></div></div><p class='lt'>まだ68点で、運の影響が大きい数字です。16日のうち5日は、更新が止まっていて一部のレースしか記録がありません</p>
 <p class="lt">長期の検証値（2023〜2026年・発走5分前）: ワイド 102%・勝負 116%・的中 112%・穴 142%。将来の成績を約束するものではありません</p></div>
 </div></header>
 <main><h2 class="bigsub sec" id="uph"><span>NEXT</span><small>これからの開催</small></h2><div class="ups"><a class='dc big' data-d='20261226' href='20261226.html'><i>次の開催</i><b>12.26<small>土</small></b><span>中山・阪神</span><em>›</em></a><a class='dc big' data-d='20261227' href='20261227.html'><i>次の開催</i><b>12.27<small>日</small></b><span>中山・阪神</span><em>›</em></a></div>
