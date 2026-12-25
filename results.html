@@ -467,6 +467,9 @@ box-shadow:var(--sh),inset 0 1px 0 color-mix(in srgb,var(--sky) 45%,transparent)
 /* 印なしの注目: 黄色の面をやめ、空色の淡い面に */
 .hid{background:linear-gradient(135deg,var(--panel) 55%,color-mix(in srgb,var(--sky) 16%,var(--panel)))}
 .hid h3::before{background:var(--grad)}
+/* Dela Gothic One は太さが1種類。ブラウザの疑似の太字で文字がつぶれるのを止める */
+:root{font-synthesis-weight:none}
+.logo em span{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;letter-spacing:.04em}
 .hidb.jrb{background:#fff1d6;color:#8a4b00;border:1px solid #f0c27a}
 .hc i.jr,.gchips i.jr{background:#fff1d6;color:#8a4b00;border-color:#f0c27a;font-weight:700}
 
