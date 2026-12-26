@@ -348,7 +348,7 @@ background:linear-gradient(135deg,var(--cyan),var(--navy))}
 .tg{border-radius:6px}.tg.wide{background:var(--wide)}.tx.ichi{opacity:.9}
 .chipt.wide{background:var(--wide)}.ti.wide .sw{background:var(--wide)}.legend .wide::before{background:var(--wide)}
 .tv b{font-size:24px}
-.rs.hitr{animation:hitpop .7s cubic-bezier(.3,1.6,.5,1) both}
+.enter .rs.hitr{animation:hitpop .7s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes hitpop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
 .wcand{font-size:12px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line2);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .wcand>b{color:var(--ink2)}.wc{display:inline-flex;align-items:center;gap:3px;background:var(--chip);border-radius:999px;padding:2px 10px 2px 3px}
@@ -373,7 +373,7 @@ details.more[open] summary h3::after{content:"−"}details.more[open] summary{ma
 .horse[open]{background:color-mix(in srgb,var(--chip) 55%,var(--panel))}
 .pb i{background:linear-gradient(90deg,var(--cyan),var(--navy));transform-origin:left;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}
-.horse[open] .body{animation:rise .35s ease-out both}
+.horse[open] .body{animation:rise .35s ease-out both}.still .horse .body,.still .horse .pb i{animation:none!important}
 /* 今日の狙い */
 .tlist{border:0;border-radius:16px;box-shadow:var(--sh)}.ti{transition:transform .2s,background .2s}.ti:hover{transform:translateX(4px)}
 .empty{border-radius:16px}
@@ -414,22 +414,22 @@ html:not(.show-ex) .ex{display:none!important}
 .exbtn{margin-left:10px;align-self:center;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;
 padding:3px 11px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 html.show-ex .exbtn{background:#fff;color:#0f3a85}
-.race.on .hid{animation:rise .55s .38s cubic-bezier(.2,.8,.2,1) both}
+.race.enter .hid{animation:rise .55s .38s cubic-bezier(.2,.8,.2,1) both}
 /* 動き: レースを開いた時に上から順にふわっと出す（動きを減らす設定の人には出さない） */
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes popin{0%{opacity:0;transform:scale(.5) rotate(-30deg)}70%{opacity:1;transform:scale(1.1) rotate(-4deg)}100%{transform:rotate(-8deg)}}
 @keyframes slidein{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
-.race.on .rh{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
-.race.on .rno{animation:slidein .55s cubic-bezier(.2,.8,.2,1) both}
-.race.on .stamp{animation:popin .7s .15s cubic-bezier(.2,.8,.2,1) both}
-.race.on .shapebar{animation:rise .5s .08s cubic-bezier(.2,.8,.2,1) both}
-.race.on .bigsub{animation:slidein .5s .1s cubic-bezier(.2,.8,.2,1) both}
-.race.on .board{animation:rise .55s .14s cubic-bezier(.2,.8,.2,1) both}
-.race.on .card{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
-.race.on .card:nth-child(1){animation-delay:.2s}.race.on .card:nth-child(2){animation-delay:.26s}.race.on .card:nth-child(3){animation-delay:.32s}
-.race.on .horse{animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.3s + var(--i,0) * 35ms)}
-.today.on .bigsub,.today.on .tsec{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
-.today.on .tsec:nth-of-type(2){animation-delay:.08s}.today.on .tsec:nth-of-type(3){animation-delay:.16s}.today.on .tsec:nth-of-type(4){animation-delay:.24s}
+.race.enter .rh{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.race.enter .rno{animation:slidein .55s cubic-bezier(.2,.8,.2,1) both}
+.race.enter .stamp{animation:popin .7s .15s cubic-bezier(.2,.8,.2,1) both}
+.race.enter .shapebar{animation:rise .5s .08s cubic-bezier(.2,.8,.2,1) both}
+.race.enter .bigsub{animation:slidein .5s .1s cubic-bezier(.2,.8,.2,1) both}
+.race.enter .board{animation:rise .55s .14s cubic-bezier(.2,.8,.2,1) both}
+.race.enter .card{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.race.enter .card:nth-child(1){animation-delay:.2s}.race.enter .card:nth-child(2){animation-delay:.26s}.race.enter .card:nth-child(3){animation-delay:.32s}
+.race.enter .horse{animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.3s + var(--i,0) * 35ms)}
+.today.enter .bigsub,.today.enter .tsec{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.today.enter .tsec:nth-of-type(2){animation-delay:.08s}.today.enter .tsec:nth-of-type(3){animation-delay:.16s}.today.enter .tsec:nth-of-type(4){animation-delay:.24s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 :root{--paper:#f3f8fe;--cyan:#1aa9ec;--sky:#7fd3ff;--grad:linear-gradient(100deg,#1aa9ec,#2152d9)}
